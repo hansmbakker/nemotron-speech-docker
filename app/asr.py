@@ -9,7 +9,27 @@ from pathlib import Path
 from typing import Any
 
 import numpy as np
-import onnxruntime_genai as og
+
+#https://onnxruntime.ai/docs/execution-providers/CUDA-ExecutionProvider.html#preload-dlls
+import onnxruntime
+
+try:
+    onnxruntime.preload_dlls(directory="")
+
+    #cuda_path = os.path.join("C:\\Program Files\\NVIDIA GPU Computing Toolkit\\CUDA\\v12.9\\bin")
+    #onnxruntime.preload_dlls(cuda=True, cudnn=False, msvc=False, directory=cuda_path)
+    #onnxruntime.preload_dlls(cuda=True, cudnn=False, directory="..\\nvidia\\cu13\\bin")
+
+    # Load cuDNN DLLs from local folder
+    #onnxruntime.preload_dlls(cuda=False, cudnn=True, msvc=False, directory="C:\\Program Files\\NVIDIA\\CUDNN\\v9.23\\bin\\12.9\\x64")
+    ## Load cuDNN DLLs from NVIDIA site package
+    #onnxruntime.preload_dlls(cuda=False, cudnn=True, directory="..\\nvidia\\cudnn\\bin")
+
+    import onnxruntime_genai as og
+
+except Exception as e:
+    print(f"Error preloading DLLs: {e}")
+
 from huggingface_hub import snapshot_download
 
 
